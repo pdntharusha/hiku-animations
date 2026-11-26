@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Vector
 import mizokit as K
-import snowman_set as S
+import importlib
+S = importlib.import_module(os.environ.get("MIZO_SET", "snowman_set"))
 import camkit as CK
 
 args = sys.argv[sys.argv.index("--") + 1:]
@@ -34,16 +35,16 @@ try:
     sc = K.setup_scene(res=res)
     sc.eevee.taa_render_samples = plan.get("samples", 16)
     R = S.build()
-    if plan.get("ink", "hull") == "freestyle":
+    if R.get("inked"):
+        pass                                                              # set module inked its own objects
+    elif plan.get("ink", "hull") == "freestyle":
         K.setup_ink(2.6 * scale, R["cards"])
     else:   # L108: GPU inverted-hull ink, ~10x faster than Freestyle at 2K
         skip = {"Plane", "fx"}
         objs = [o for c in ("world", "props") for o in K.coll(c).objects
                 if o.type == "MESH" and o.data.materials and o.data.materials[0].name not in ("ground", "rise", "soil", "ice", "window")]
         K.hull_ink(objs, px_at_6m=4.6 * scale)
-    sm = R["snowman"]
-    snow_parts = [o for o in R["snowman"].values() if hasattr(o, "location")]
-    SX, SY = S.SNOWMAN
+    SX, SY = getattr(S, "SNOWMAN", (0.0, 0.0))
     cam = K.camera("CAM", (0, -10, 2), (0, 0, 1), 32)
     sc.camera = cam
     FX = S.build_fx(R)
@@ -76,8 +77,9 @@ try:
         K.apply_preset(shot["preset"])
         if "sun" in shot:
             a0, a1 = shot["sun"]; K.set_sun(a0[0] + (a1[0] - a0[0]) * u, a0[1] + (a1[1] - a0[1]) * u)
-        so, si = lerp(shot["season"][0], shot["season"][-1], ease(u, shot.get("season_ease", "glide")))
-        K.set_season((SX, SY), so, si)
+        if "season" in shot:
+            so, si = lerp(shot["season"][0], shot["season"][-1], ease(u, shot.get("season_ease", "glide")))
+            K.set_season((SX, SY), so, si)
         # camera
         c = shot["cam"]; e = ease(u, c.get("ease", "push"))
         pos = lerp(c["a"][0], c["b"][0], e); tgt = lerp(c["a"][1], c["b"][1], e)
@@ -96,6 +98,7 @@ try:
             d = lf - kf
             if 0 <= d < 7: kick = (1 if d % 2 == 0 else -1) * 0.8 * (1 - d / 7)
         if roll or kick: cam.rotation_euler.rotate_axis("Z", math.radians(roll + kick))
+        if hasattr(S, "pre_fx"): S.pre_fx(FX, R, shot, lf, u)            # e.g. cars, which characters can ride
         # characters
         for (o, b) in chars.values(): o.hide_render = b.hide_render = True
         for i, ch in enumerate(shot.get("chars", [])):
@@ -115,12 +118,16 @@ try:
                 d = lf - hf
                 if 0 <= d < 10: hop = math.sin(d / 10 * math.pi) * 0.12
             z = S.ground_z(x, y)
+            if "ride" in ch and ch["ride"] in R.get("car_pos", {}):         # sit in a moving car
+                cx_, cy_, cz_, _ = R["car_pos"][ch["ride"]]; ox_, oy_, oz_ = ch.get("seat", (0, 0, 0.0))
+                x, y, z = cx_ + ox_, cy_ + oy_, cz_ + oz_; bob = 0.0
             o.location = (x, y, z + bob + hop); K.yaw_to(o, cam.location)
+
             sx_, sz_ = CK.pose_squash(lf, [p[0] for p in ch["poses"][1:]])       # hide pose-swap pops
-            o.scale = (sx_, 1.0, sz_)
+            sk_ = ch.get("scale", 1.0); o.scale = (sx_ * sk_, sk_, sz_ * sk_)
             if walking: o.rotation_euler[1] = math.radians(3) * (1 if x1 > x0 else -1)
             b.location = (x, y, z + 0.015)
-            o.hide_render = b.hide_render = False
+            o.hide_render = False; b.hide_render = "ride" in ch
             K.set_card_light(o, shot["preset"])
         # snowman + effects
         S.apply_fx(FX, R, shot, lf, u)

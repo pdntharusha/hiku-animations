@@ -83,6 +83,8 @@ def toonify(objs, shade=mk.DEFAULT_SHADE, tint=None):
             else:
                 col = tuple(m.diffuse_color)
             hexc = '#%02x%02x%02x' % tuple(int(max(0, min(1, c)) ** (1 / 2.2) * 255) for c in col[:3])
+            if any(w in m.name.lower() for w in ("leaf", "leaves", "foliage", "needle")) and tint is None:
+                img = None; hexc = '#5d9e3f'                 # leaf textures read as noisy clumps: flat green (V002)
             t = mk.toon('toon_' + m.name, tint or hexc, shade=shade)
             if img is not None and tint is None:
                 nt = t.node_tree; g = [n for n in nt.nodes if n.type == 'GROUP'][0]
