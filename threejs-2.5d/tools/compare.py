@@ -73,6 +73,12 @@ if __name__ == '__main__':
     SETTING = {'luma', 'luma_std', 'sat', 'shade_hue', 'warm', 'p5', 'p95', 'hi_hue', 'hi_sat', 'colorful'}
     hh_o = np.array(ours['hue_hist']); corr = {n: float(np.corrcoef(np.array(r['hue_hist']), hh_o)[0, 1]) for n, r in refs.items()}
     near = sorted(corr, key=lambda n: -corr[n])[:3]                         # 3 nearest refs by palette
+    # v4: lock the nearest-ref set per STORY so scores stay comparable across versions of the same story
+    story = os.environ.get('STORY'); lockf = '/home/claude/p25/story_refs.json'
+    if story:
+        locks = json.load(open(lockf)) if os.path.exists(lockf) else {}
+        if story in locks: near = locks[story]
+        else: locks[story] = near; json.dump(locks, open(lockf, 'w'), indent=1)
     lines.insert(0, f'_Nearest references by palette (v3): ' + ', '.join(f'ref#{sorted(refs).index(n) + 1} ({corr[n]:.2f})' for n in near) + '_\n')
     for k in keys:
         pool = near if k in SETTING else list(refs)
@@ -84,7 +90,7 @@ if __name__ == '__main__':
     hue_corr = float(np.mean([corr[n] for n in near])); gaps.append(min(4, (1 - hue_corr) * 4))
     lines.append(f'| hue palette correlation | {hue_corr:.2f} | 1.00 | | {(1 - hue_corr) * 4:.2f} | {"" if hue_corr > 0.75 else "palette differs: see hue bins"} |')
     score = max(0.0, 100 - 15 * float(np.mean(gaps)))
-    txt = f'## Reference match score: {score:.1f} / 100  (compare.py v3: setting metrics vs nearest refs; v2 colour grade, OVERDONE flags, history)\n\n' + '\n'.join(lines) + '\n'
+    txt = f'## Reference match score: {score:.1f} / 100  (compare.py v4: per-story locked nearest refs; v3 setting metrics vs nearest refs; v2 colour grade, OVERDONE flags, history)\n\n' + '\n'.join(lines) + '\n'
     # history across versions
     tag = os.environ.get('TAG', os.path.basename(os.path.dirname(os.path.abspath(ours_p))))
     rows = [l.strip().split(',') for l in open(HIST)] if os.path.exists(HIST) else [['version', 'score'] + keys]
