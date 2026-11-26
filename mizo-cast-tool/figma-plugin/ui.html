@@ -1,0 +1,42 @@
+<div style="font-family: Inter, sans-serif; font-size: 13px; padding: 16px; color: #24222a">
+  <h3 style="margin: 0 0 8px">Mizo Cast Image Loader</h3>
+  <p id="status" style="margin: 0 0 12px">Reading the file…</p>
+  <p style="margin: 0 0 8px">Choose the <b>cast_pack</b> folder (2,115 PNG files):</p>
+  <input id="dir" type="file" webkitdirectory directory multiple accept="image/png" disabled />
+  <p style="margin: 10px 0 6px">…or open the folder and select all PNG files (Ctrl + A):</p>
+  <input id="files" type="file" multiple accept="image/png" disabled />
+  <div style="margin-top: 14px; height: 10px; background: #e9e4da; border-radius: 6px; overflow: hidden">
+    <div id="bar" style="height: 10px; width: 0%; background: #d8312a"></div>
+  </div>
+  <p id="log" style="margin-top: 10px; color: #55525c"></p>
+  <button id="close" style="margin-top: 6px">Close</button>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let queue = [], total = 0, done = 0, missing = 0;
+  parent.postMessage({ pluginMessage: { type: "init" } }, "*");
+  async function next() {
+    if (!queue.length) { $("status").textContent = `Finished: ${done} pictures placed` + (missing ? `, ${missing} files had no matching box.` : "."); return; }
+    const chunk = queue.splice(0, 20);
+    const files = await Promise.all(chunk.map(async (f) => ({ name: f.name.replace(/\.png$/i, ""), bytes: new Uint8Array(await f.arrayBuffer()) })));
+    parent.postMessage({ pluginMessage: { type: "batch", files } }, "*");
+  }
+  onmessage = (e) => {
+    const m = e.data.pluginMessage;
+    if (m.type === "ready") { $("status").textContent = `Found ${m.slots} picture boxes in this file.`; $("dir").disabled = false; $("files").disabled = false; }
+    if (m.type === "batchDone") {
+      done += m.done; missing += m.miss.length;
+      $("bar").style.width = `${Math.round(((total - queue.length) / total) * 100)}%`;
+      $("log").textContent = `${total - queue.length} / ${total} files read`;
+      next();
+    }
+  };
+  $("files").onchange = (e) => $("dir").onchange(e);
+  $("dir").onchange = (e) => {
+    queue = [...e.target.files].filter((f) => /\.png$/i.test(f.name));
+    total = queue.length; done = 0; missing = 0;
+    $("status").textContent = `Loading ${total} pictures…`;
+    next();
+  };
+  $("close").onclick = () => parent.postMessage({ pluginMessage: { type: "close" } }, "*");
+</script>

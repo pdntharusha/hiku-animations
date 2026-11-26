@@ -1,0 +1,10 @@
+{
+  "story": "The Snowman Who Refused to Melt",
+  "characters": [
+    { "name": "Lila", "look": "small girl, two short black pigtails with bright red ribbons, mustard-yellow padded coat with brown buttons, red and white striped scarf, brown boots", "role": "builds the snowman and refuses to let him melt", "expr": "joy" },
+    { "name": "Farmer Bram", "look": "tall man, bald, big grey beard, olive overalls over a white shirt, brown boots", "props": "holds a torch", "role": "village farmer who tries to melt the snowman", "expr": "grumpy" },
+    { "name": "Baker Mira", "look": "woman with an orange bun, teal dress with a white apron", "props": "kettle and a basket", "role": "village baker", "expr": "kind" },
+    { "name": "Villager", "look": "man in a blue coat with a wool beanie", "role": "village neighbour", "expr": "surprised" },
+    { "name": "Village Doctor", "look": "doctor", "role": "doctor who checks the snowman" }
+  ]
+}

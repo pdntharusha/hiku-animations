@@ -1,0 +1,8 @@
+{
+  "name": "mizo-cast-tool",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/castcli.ts --bundle --platform=node --outfile=build/cast.js --external:@napi-rs/canvas && esbuild src/sheets.ts --bundle --platform=node --outfile=build/sheets.js --external:@napi-rs/canvas && esbuild src/guide.ts --bundle --platform=node --outfile=build/guide.js --external:@napi-rs/canvas"
+  },
+  "dependencies": { "@napi-rs/canvas": "^0.1.65", "esbuild": "^0.24.0" }
+}

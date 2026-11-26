@@ -1,0 +1,34 @@
+# secrets (ElevenLabs key lives only in the Windows env var ELEVENLABS_API_KEY)
+.env
+*.key
+*secret*
+credentials*.json
+
+# private reference material: never commit (study only)
+**/references/frames/
+**/references/sheets/
+ref/videos/
+ref/ocr/
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# renders and big generated data
+frames*/
+renders/
+days/
+*.blend
+*.blend1
+cast_pack*/
+assets/library/
+assets/animated/
+_zips/
+_thumbs/
+_sheets/
+
+# node / python
+node_modules/
+build/
+__pycache__/
+*.pyc

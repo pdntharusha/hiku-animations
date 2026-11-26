@@ -1,0 +1,16 @@
+{
+  "name": "cast100",
+  "version": "2.0.0",
+  "description": "Mizo cast tool v2: reference faces (lidded eyes, tapered brows, small mouths, no blush) + 24 sheet expressions",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.0",
+    "esbuild": "^0.28.2"
+  }
+}

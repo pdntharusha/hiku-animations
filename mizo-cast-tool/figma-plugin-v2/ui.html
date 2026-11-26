@@ -1,0 +1,63 @@
+<div style="font-family: Inter, sans-serif; font-size: 13px; padding: 16px; color: #24222a">
+  <h3 style="margin: 0 0 8px">Mizo Loader v2.1</h3>
+  <p id="status" style="margin: 0 0 12px">Reading the file…</p>
+  <p style="margin: 0 0 8px">Choose a folder: a <b>cast_pack</b> (PNG boxes) or <b>figma_boards</b> (reference boards):</p>
+  <input id="dir" type="file" webkitdirectory directory multiple accept="image/png,image/jpeg,.zip,application/zip" disabled />
+  <p style="margin: 10px 0 6px">…or select picture files or STORED .zip packs:</p>
+  <input id="files" type="file" multiple accept="image/png,image/jpeg,.zip,application/zip" disabled />
+  <div style="margin-top: 14px; height: 10px; background: #e9e4da; border-radius: 6px; overflow: hidden">
+    <div id="bar" style="height: 10px; width: 0%; background: #d8312a"></div>
+  </div>
+  <p id="log" style="margin-top: 10px; color: #55525c"></p>
+  <button id="close" style="margin-top: 6px">Close</button>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let queue = [], total = 0, done = 0, missing = 0;
+  parent.postMessage({ pluginMessage: { type: "init" } }, "*");
+  async function next() {
+    if (!queue.length) { $("status").textContent = `Finished: ${done} pictures placed` + (missing ? `, ${missing} files had no matching box.` : "."); return; }
+    const chunk = queue.splice(0, 6);
+    const files = await Promise.all(chunk.map(async (f) => ({ name: f.name.replace(/\.(png|jpe?g)$/i, ""), bytes: new Uint8Array(await f.arrayBuffer()) })));
+    parent.postMessage({ pluginMessage: { type: "batch", files } }, "*");
+  }
+  onmessage = (e) => {
+    const m = e.data.pluginMessage;
+    if (m.type === "ready") { $("status").textContent = `Found ${m.slots} picture boxes in this file.`; $("dir").disabled = false; $("files").disabled = false; }
+    if (m.type === "batchDone") {
+      done += m.done; missing += m.miss.length;
+      $("bar").style.width = `${Math.round(((total - queue.length) / total) * 100)}%`;
+      $("log").textContent = `${total - queue.length} / ${total} files read`;
+      next();
+    }
+  };
+  $("files").onchange = (e) => $("dir").onchange(e);
+  // v2.1: also reads STORED .zip files (no compression) so a whole cast pack is one or a few picks
+  async function unzipStored(file) {
+    const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer), out = [];
+    let p = 0;
+    while (p + 30 <= buf.length && dv.getUint32(p, true) === 0x04034b50) {
+      const method = dv.getUint16(p + 8, true), csize = dv.getUint32(p + 18, true);
+      const nlen = dv.getUint16(p + 26, true), xlen = dv.getUint16(p + 28, true);
+      const name = new TextDecoder().decode(buf.subarray(p + 30, p + 30 + nlen));
+      const start = p + 30 + nlen + xlen;
+      if (method === 0 && /\.(png|jpe?g)$/i.test(name)) {
+        const base = name.split("/").pop();
+        const bytes = buf.slice(start, start + csize);
+        out.push({ name: base, arrayBuffer: async () => bytes.buffer });
+      }
+      p = start + csize;
+    }
+    return out;
+  }
+  $("dir").onchange = async (e) => {
+    const picked = [...e.target.files];
+    let files = picked.filter((f) => /\.(png|jpe?g)$/i.test(f.name));
+    for (const z of picked.filter((f) => /\.zip$/i.test(f.name))) { $("status").textContent = `Unpacking ${z.name}…`; files = files.concat(await unzipStored(z)); }
+    queue = files.sort((a, b) => a.name.localeCompare(b.name));
+    total = queue.length; done = 0; missing = 0;
+    $("status").textContent = `Loading ${total} pictures…`;
+    next();
+  };
+  $("close").onclick = () => parent.postMessage({ pluginMessage: { type: "close" } }, "*");
+</script>
