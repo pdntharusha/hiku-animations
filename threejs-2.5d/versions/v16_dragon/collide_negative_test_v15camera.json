@@ -1,0 +1,20 @@
+{
+ "frames_checked": 240,
+ "collisions": 2,
+ "list": [
+  {
+   "pair": "NEAR-LENS x jar",
+   "first": 90,
+   "last": 121,
+   "n_frames": 76,
+   "max_depth_m": 0.333
+  },
+  {
+   "pair": "NEAR-LENS x ball#1",
+   "first": 103,
+   "last": 121,
+   "n_frames": 19,
+   "max_depth_m": 0.132
+  }
+ ]
+}
