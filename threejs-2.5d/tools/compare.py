@@ -68,17 +68,23 @@ if __name__ == '__main__':
              'move_speed_p90': ('fewer fast moves', 'more fast whips/pushes'), 'cuts_per_10s': ('fewer setups', 'more setups/cuts'),
              'p5': ('deeper blacks', 'lift shadows'), 'p95': ('pull highlights down', 'brighter highlights'), 'hi_hue': ('highlights cooler', 'highlights warmer'),
              'hi_sat': ('paler highlights', 'richer highlights'), 'colorful': ('less colourful', 'more colourful'), 'local_con': ('softer', 'more local contrast/texture')}
+    # v3: setting-dependent metrics (palette/tone/colour) are compared with the NEAREST reference (each ref is a different setting:
+    # storm, palace, desert...). Style constants (ink, edges, detail, camera) stay against the mean of all refs.
+    SETTING = {'luma', 'luma_std', 'sat', 'shade_hue', 'warm', 'p5', 'p95', 'hi_hue', 'hi_sat', 'colorful'}
+    hh_o = np.array(ours['hue_hist']); corr = {n: float(np.corrcoef(np.array(r['hue_hist']), hh_o)[0, 1]) for n, r in refs.items()}
+    near = sorted(corr, key=lambda n: -corr[n])[:3]                         # 3 nearest refs by palette
+    lines.insert(0, f'_Nearest references by palette (v3): ' + ', '.join(f'ref#{sorted(refs).index(n) + 1} ({corr[n]:.2f})' for n in near) + '_\n')
     for k in keys:
-        vals = np.array([r[k] for r in refs.values() if k in r]); mu, sd = vals.mean(), vals.std()
+        pool = near if k in SETTING else list(refs)
+        vals = np.array([refs[n][k] for n in pool if k in refs[n]]); mu = vals.mean(); sd = np.array([r[k] for r in refs.values() if k in r]).std()
         sd = max(sd, abs(mu) * 0.10, 1e-6); o = ours.get(k, float('nan')); gap = abs(o - mu) / sd; gaps.append(min(gap, 4))
         hint = '' if gap < 1 else (hints[k][0] if o > mu else hints[k][1])
         if o > vals.max() * 1.02 or o < vals.min() * 0.98: hint = ('OVERDONE: ' if o > vals.max() else 'UNDER: ') + hint   # rule L150: don't overdo
         lines.append(f'| {k} | {o:.3f} | {mu:.3f} | {vals.min():.3f}-{vals.max():.3f} | {gap:.2f} | {hint} |')
-    rh = np.mean([r['hue_hist'] for r in refs.values()], axis=0); hh = np.array(ours['hue_hist'])
-    hue_corr = float(np.corrcoef(rh, hh)[0, 1]); gaps.append(min(4, (1 - hue_corr) * 4))
+    hue_corr = float(np.mean([corr[n] for n in near])); gaps.append(min(4, (1 - hue_corr) * 4))
     lines.append(f'| hue palette correlation | {hue_corr:.2f} | 1.00 | | {(1 - hue_corr) * 4:.2f} | {"" if hue_corr > 0.75 else "palette differs: see hue bins"} |')
     score = max(0.0, 100 - 15 * float(np.mean(gaps)))
-    txt = f'## Reference match score: {score:.1f} / 100  (compare.py v2: + colour grade, OVERDONE flags, history)\n\n' + '\n'.join(lines) + '\n'
+    txt = f'## Reference match score: {score:.1f} / 100  (compare.py v3: setting metrics vs nearest refs; v2 colour grade, OVERDONE flags, history)\n\n' + '\n'.join(lines) + '\n'
     # history across versions
     tag = os.environ.get('TAG', os.path.basename(os.path.dirname(os.path.abspath(ours_p))))
     rows = [l.strip().split(',') for l in open(HIST)] if os.path.exists(HIST) else [['version', 'score'] + keys]
