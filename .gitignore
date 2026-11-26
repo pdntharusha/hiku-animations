@@ -32,3 +32,7 @@ node_modules/
 build/
 __pycache__/
 *.pyc
+three.module.js
+node_modules/
+clip/
+look*/
