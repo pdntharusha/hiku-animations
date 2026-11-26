@@ -1,0 +1,91 @@
+{
+ "mode": "flat",
+ "rows": [
+  {
+   "obj": "tree",
+   "type": "2D card",
+   "screen": 169,
+   "verdict": "MAKE 3D: trunk cylinder + branch cylinders + icosphere canopy clusters, toon shading, ink hull"
+  },
+  {
+   "obj": "sky",
+   "type": "2D card",
+   "screen": 100,
+   "verdict": "allowed: background painting (refs also paint the sky)"
+  },
+  {
+   "obj": "hall",
+   "type": "2D card",
+   "screen": 38.4,
+   "verdict": "allowed: facade painting on a 3D block"
+  },
+  {
+   "obj": "character",
+   "type": "2D card",
+   "screen": 27.8,
+   "verdict": "allowed: house style: 2D puppet (planned: layered parallax)"
+  },
+  {
+   "obj": "dust",
+   "type": "2D card",
+   "screen": 16.8,
+   "verdict": "allowed: FX sprite"
+  },
+  {
+   "obj": "shadow",
+   "type": "2D card",
+   "screen": 10.6,
+   "verdict": "allowed: contact shadow decal"
+  },
+  {
+   "obj": "car",
+   "type": "3D volume",
+   "screen": 5.8,
+   "verdict": "ok"
+  },
+  {
+   "obj": "flowers",
+   "type": "2D card",
+   "screen": 2.7,
+   "verdict": "allowed: small far decal"
+  },
+  {
+   "obj": "bench",
+   "type": "2D card",
+   "screen": 0.8,
+   "verdict": "MAKE 3D: slat boxes + leg boxes"
+  },
+  {
+   "obj": "cloud",
+   "type": "2D card",
+   "screen": 0.7,
+   "verdict": "allowed: background painting"
+  },
+  {
+   "obj": "lamp",
+   "type": "2D card",
+   "screen": 0.5,
+   "verdict": "MAKE 3D: post cylinder + tube arm + glowing sphere head"
+  },
+  {
+   "obj": "sign",
+   "type": "2D card",
+   "screen": 0.5,
+   "verdict": "MAKE 3D: post cylinder + box sign with painted faces"
+  },
+  {
+   "obj": "bin",
+   "type": "2D card",
+   "screen": 0.3,
+   "verdict": "MAKE 3D: tapered cylinder + lid"
+  },
+  {
+   "obj": "bush",
+   "type": "2D card",
+   "screen": 0,
+   "verdict": "MAKE 3D: icosphere cluster"
+  }
+ ],
+ "flat_to_fix_pct": 171.1,
+ "volume_pct": 5.8
+}

@@ -1,0 +1,91 @@
+{
+ "mode": "3d",
+ "rows": [
+  {
+   "obj": "tree",
+   "type": "3D volume",
+   "screen": 121.5,
+   "verdict": "ok"
+  },
+  {
+   "obj": "sky",
+   "type": "2D card",
+   "screen": 100,
+   "verdict": "allowed: background painting (refs also paint the sky)"
+  },
+  {
+   "obj": "hall",
+   "type": "2D card",
+   "screen": 38.4,
+   "verdict": "allowed: facade painting on a 3D block"
+  },
+  {
+   "obj": "character",
+   "type": "2D card",
+   "screen": 27.8,
+   "verdict": "allowed: house style: 2D puppet (planned: layered parallax)"
+  },
+  {
+   "obj": "dust",
+   "type": "2D card",
+   "screen": 16.8,
+   "verdict": "allowed: FX sprite"
+  },
+  {
+   "obj": "car",
+   "type": "3D volume",
+   "screen": 5.8,
+   "verdict": "ok"
+  },
+  {
+   "obj": "shadow",
+   "type": "2D card",
+   "screen": 4.6,
+   "verdict": "allowed: contact shadow decal"
+  },
+  {
+   "obj": "flowers",
+   "type": "2D card",
+   "screen": 2.7,
+   "verdict": "allowed: small far decal"
+  },
+  {
+   "obj": "cloud",
+   "type": "2D card",
+   "screen": 0.7,
+   "verdict": "allowed: background painting"
+  },
+  {
+   "obj": "bench",
+   "type": "3D volume",
+   "screen": 0.4,
+   "verdict": "ok"
+  },
+  {
+   "obj": "bin",
+   "type": "3D volume",
+   "screen": 0.4,
+   "verdict": "ok"
+  },
+  {
+   "obj": "sign",
+   "type": "3D volume",
+   "screen": 0.2,
+   "verdict": "ok"
+  },
+  {
+   "obj": "lamp",
+   "type": "3D volume",
+   "screen": 0.1,
+   "verdict": "ok"
+  },
+  {
+   "obj": "bush",
+   "type": "2D card",
+   "screen": 0,
+   "verdict": "MAKE 3D: icosphere cluster"
+  }
+ ],
+ "flat_to_fix_pct": 0,
+ "volume_pct": 128.4
+}
