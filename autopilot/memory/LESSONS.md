@@ -91,6 +91,7 @@ Promotion and retirement (user rule, 2026-11-25: "if something goes wrong twice,
 | L132 | world | S1 | Each short picks one row of `GENRE_PLAYBOOK.md`; sets meet its dressing minimums (≥12 midground props, foreground in ~1/3 of shots, far scatter without shadows, one unlabeled sight gag). No genre two days running. | One-video thinking left V001 with a bare world (edge density 0.031). | 1 | RULE |
 | L133 | ink | S2 | Weld split vertices (remove doubles 1e-4) on imported kit meshes before the inverted hull, then keep flat shading. | The first street test drew dashed, broken outlines on lamps and buildings. | 1 | FIXED-IN-KIT (assetkit._master) |
 | L134 | tools | S2 | Status/progress JSON on the PC is written in place with `with open(...)`; never `os.replace` a temp file in D:\MizoStudio (Access denied, same cause as L113). Nested zips are extracted in memory. | The first library download run died on the status-file rename. | 1 | RULE |
+| L135 | tools | S2 | Git commits to pdntharusha/mizo-animations are authored as **Nimesh Tharusha <158186755+pdntharusha@users.noreply.github.com>**, with no Claude author and no Co-Authored-By / Claude-Session lines. | User rule, 2026-11-26: "commit as me". | - | RULE |
 | L025 | voice | S1 | Never print, log or store the ElevenLabs key. Read `ELEVENLABS_API_KEY` from the environment inside the PC process only. | User rule. | - | RULE |
 
 ## OPEN (seen once; watch for them)
