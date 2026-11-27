@@ -57,3 +57,9 @@
   - Soft round contact shadows under the feet replace the card cast shadows.
   - Puppet volume: a deeper form shadow, warm bounce light and specular on the head; torso shading drawn source-atop (far side dark, near side rim).
 - **Rule:** a 2.5D card must never be seen at an angle. If something must stay oriented (a chair), it turns with the card, not the other way round.
+
+## v7 (my own review of v6: decided, not asked)
+- **Cutaway:** 11 s and 4 green shots in a row. I added a shot for the line "faraway waves rolled through the ground": rings travel across the floor into the jar, seen from a low wide angle. **Rule:** every abstract narration line ("waves", "the shaking") gets its own visual metaphor shot.
+- **Messenger:** now leaves a dust trail as he runs ("covered in dust" is shown, not just said).
+- **Village:** richer set (2 swaying trees, a well, swinging house lanterns, 6 fleeing villagers, 3 growing cracks). The gate caught both new trees standing inside houses; they were moved.
+- **Guards "nobody felt a thing" shot:** a seated courtier's head blocked the frame, so the camera moved into the aisle. **Rule:** after adding cast to a set, re-check every shot's foreground.
