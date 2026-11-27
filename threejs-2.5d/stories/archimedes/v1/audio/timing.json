@@ -1,0 +1,29 @@
+{
+ "starts": [
+  0.0,
+  5.66,
+  9.955,
+  14.995,
+  20.29,
+  22.34,
+  27.475,
+  29.185,
+  37.675,
+  41.715,
+  43.66
+ ],
+ "end": 46.8,
+ "lines": [
+  "A naked man ran screaming through the streets of Syracuse, and he had just solved a crime.",
+  "King Hiero had ordered a crown of pure gold, a gift for the gods.",
+  "But a rumor spread: the goldsmith had stolen some gold and mixed in cheap silver.",
+  "The crown weighed exactly right. And it was sacred, so nobody could melt it or cut it.",
+  "So the king called Archimedes.",
+  "For days he was stuck. Then he stepped into his bath, and the water rose over the edge.",
+  "Eureka! I have found it!",
+  "You see, silver is lighter than gold. To match the same weight, a fake crown needs more metal, so it's bigger, and pushes out more water.",
+  "He dropped a lump of pure gold into a full bowl, then the crown.",
+  "The crown spilled more water.",
+  "The goldsmith was caught, and all it took was a bathtub."
+ ]
+}
