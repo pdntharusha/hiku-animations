@@ -63,3 +63,12 @@
 - **Messenger:** now leaves a dust trail as he runs ("covered in dust" is shown, not just said).
 - **Village:** richer set (2 swaying trees, a well, swinging house lanterns, 6 fleeing villagers, 3 growing cracks). The gate caught both new trees standing inside houses; they were moved.
 - **Guards "nobody felt a thing" shot:** a seated courtier's head blocked the frame, so the camera moved into the aisle. **Rule:** after adding cast to a set, re-check every shot's foreground.
+
+## v8 (my own review of v7)
+- **Lever shot:** the top-down view read as a "sunburst". It is now shot through the cut with the hero lever pointing at the lens. The first try put the camera within 0.45 m of the jar; the NEAR-LENS gate caught it.
+- **Map shot:** the dragon neck in the foreground was too big. It is reduced but kept, because without it the shot loses its meaning ("where the dragon pointed"). **Rule:** a framing fix must not delete what the line is about.
+- **Chickens sight gag:** the first two paths collided with a house, the well, each other and a villager (the gate caught all of them). **Rule:** give background animals their own clear lanes, away from the cast's paths.
+- **Motion blur across hard cuts double-exposed two shots** (seen at the cut from the village to the map). This was in every version since v8 of the test drives.
+  - **Kit fix:** a camera jump over 1 m or 20° between half-frames counts as a cut, and cut frames are not blurred.
+  - Only the 52 cut frames were re-rendered, not the whole video. **Rule:** fix a frame-local bug by re-rendering only the affected frames.
+- **The chickens are inside the gate-safe lane but out of every camera's view.** A sight gag the camera never sees is wasted. **Rule:** check a gag is actually inside a frame, then frame it or drop it.
