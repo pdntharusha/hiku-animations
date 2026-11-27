@@ -27,3 +27,20 @@
   - **New puppet poses:** `sit` (robe to the knee, feet below) and `kneel` (legs folded under a pooled robe).
   - The messenger now runs down the aisle along a waypoint path and bows before the throne.
 - A throne backrest left at the old position floated in the hall. The NEAR-LENS gate caught it. **Rule:** when a set is moved, move every piece by its owner group, never line by line.
+
+## v5 (user review of v4)
+- **Courtiers sit on chairs, not the floor. The king sits properly on the throne (real physics).**
+  - Real 3D chairs: legs, cushioned seat, backrest, gold crest. The card stands at the front edge of the seat, so the chair sits behind the body and the feet stay on the floor.
+  - `sitDrop` is computed from the card height so the hip lands exactly on the seat top.
+  - **The gate checks seated physics:** the hip must be within 3 cm of the seat top, neither in it nor floating, for all 9 seated characters.
+- **The user still saw collisions** (the L149 rule was not fully enforced).
+  - **Kit fix:** a billboard sweeps a circle as it turns to the camera, so its footprint is now ±w in x and z, not a thin slab.
+  - Seated cards have their yaw clamped around the chair's facing (±0.9 rad), so they never swing through the chair.
+- **The king should look glorious.**
+  - Tall red and gold throne: dragon emblem, gold posts, finials, armrests with knobs, red cushion.
+  - A painted gold mountain screen behind him.
+  - Two attendants holding round ceremonial fans on poles.
+  - A warm spotlight on the throne.
+- **The laugh scene is now 4 shots:** the king from a low angle → a track along the seated row → a wide reveal over the jar of the whole court → Zhang alone.
+- **Silent patch failure:** a two-line replace failed on whitespace and the shots never changed; the stills check caught it. **Rule:** after every patch, grep that the new lines are in the file. Never trust "ok".
+- **The user's process rule:** don't ask, decide; check stills before every full render.
