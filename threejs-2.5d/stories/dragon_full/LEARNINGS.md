@@ -44,3 +44,16 @@
 - **The laugh scene is now 4 shots:** the king from a low angle → a track along the seated row → a wide reveal over the jar of the whole court → Zhang alone.
 - **Silent patch failure:** a two-line replace failed on whitespace and the shots never changed; the stills check caught it. **Rule:** after every patch, grep that the new lines are in the file. Never trust "ok".
 - **The user's process rule:** don't ask, decide; check stills before every full render.
+
+## v6 (user review of v5)
+- **Hands with fingers look ugly. Use a ball, a bit bigger.** Hands are now round ball hands (radius 25 px), sphere-shaded with a specular dot. This supersedes the fingered hand from v4: the user's taste wins over "anatomy".
+- **Some characters look 2D, but every character must look 3D.** Diagnosis:
+  - Clamped seated cards were seen foreshortened (squashed), which reads as flat paper.
+  - Card shadows fell on the floor as thin slivers, which also reads as flat paper.
+  - The bodies had little form shading.
+
+  Fixes:
+  - Cards always face the camera fully. The chair turns with the sitter, so it always stays behind the body and is never seen through it.
+  - Soft round contact shadows under the feet replace the card cast shadows.
+  - Puppet volume: a deeper form shadow, warm bounce light and specular on the head; torso shading drawn source-atop (far side dark, near side rim).
+- **Rule:** a 2.5D card must never be seen at an angle. If something must stay oriented (a chair), it turns with the card, not the other way round.
