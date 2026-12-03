@@ -38,9 +38,34 @@ python3 ../../tools/compare.py out.mp4 COMPARE.md
 ```
 
 ## 🖥️ On the PC
-Everything runs from `D:\MizoStudio` (kit in `D:\MizoStudio\kit`). Render with
-`E:\Blender\blender.exe -b --factory-startup --gpu-backend opengl -P script.py` (see `autopilot/memory/LESSONS.md`).
+Everything runs from `D:\HikuStudio` (kit in `D:\HikuStudio\kit`). Render with
+`E:\Blender\blender.exe -b --factory-startup --gpu-backend opengl -P script.py` (see `autopilot/memory/LESSONS.md`) — Blender is only used for the paused `blender/` pipeline and for one-off downloads; the active engine (three.js) needs no Blender at all.
 The 3D asset library (91 CC0 packs, 6,703 models) is not in git; rebuild it with `blender-kit/dl_library.py`, `dl_library_wave2.py` and `lib_catalog.py`.
+
+## 🚀 Getting started (new machine / fresh clone)
+1. **Clone & install**
+   ```
+   git clone https://github.com/pdntharusha/hiku-animations.git
+   cd hiku-animations/threejs-2.5d
+   npm install three@0.170          # three.module.js is imported by every scene.js
+   pip install playwright && playwright install chromium
+   ```
+2. **Pick a story version to run** (each `versions/vN` and `stories/<name>/vN` is a self-contained test drive — `kit.js` + `scene.js` + audio):
+   ```
+   cd versions/v9                    # or stories/archimedes/v3, etc.
+   COLLIDE=1 python3 shoot.py        # collision gate — must print 0 collisions before rendering (rule L149 / "nothing collides with nothing")
+   python3 shoot.py all clip         # renders PNG frames headlessly via Playwright + Chrome
+   ffmpeg -framerate 30 -i clip/f_%04d.png -i audio/mix.wav -pix_fmt yuv420p -shortest out.mp4
+   ```
+3. **Score it against the reference bank**
+   ```
+   cd ../../tools
+   STORY=<story_name> python3 compare.py ../versions/v9/out.mp4 COMPARE.md
+   ```
+   This checks luma/contrast/saturation/edge-detail/camera-speed against `story_refs.json` and appends to `HISTORY.csv`.
+4. **Start a brand-new story** — copy the nearest existing `stories/<name>/vN` folder as a base (reuse its `kit.js`), write a new `scene.js` with your sets/cast/camera table, generate a voiceover, run the synth in `audio/`, then repeat steps 2–3 until the collision gate is clean and the score looks right.
+5. **Read before building anything**: `shared/autopilot/memory/LESSONS.md` (hard-won rules, numbered L1…L185+) and `shared/autopilot/PLAN.md` / `GENRE_PLAYBOOK.md` for story conventions. Every new lesson learned gets appended there — check it first so you don't repeat a fixed mistake.
+6. **Blender path (paused, optional)**: only needed for the old `blender/` kit or for one-off file downloads via its Python console. Not required for the active three.js pipeline.
 
 ## 🔒 Rules
 - Never commit keys. The ElevenLabs key is only in the Windows env var `ELEVENLABS_API_KEY`.
