@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:a855f7,100:0d1117&height=200&section=header&text=Mizo%20Animations&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Daily%20automated%20cartoon%20shorts&descAlignY=58&descSize=16" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:a855f7,100:0d1117&height=200&section=header&text=Hiku%20Animations&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Daily%20automated%20cartoon%20shorts&descAlignY=58&descSize=16" width="100%"/>
 
 <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=a855f7&center=true&vCenter=true&width=600&lines=Story%20%E2%9C%8D%EF%B8%8F;Voice%20%F0%9F%8E%99%EF%B8%8F;three.js%202.5D%20%F0%9F%8E%AC;Render%20%E2%86%92%20YouTube%20%F0%9F%9A%80" alt="typing"/></a>
 
