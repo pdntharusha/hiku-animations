@@ -38,6 +38,8 @@ python3 ../../tools/compare.py out.mp4 COMPARE.md
 ```
 
 ## 🖥️ On the PC
+This is my own setup — paths below are mine; on your own PC or laptop, swap the drive letters/folder names for wherever you clone this repo and install Blender.
+
 Everything runs from `D:\HikuStudio` (kit in `D:\HikuStudio\kit`). Render with
 `E:\Blender\blender.exe -b --factory-startup --gpu-backend opengl -P script.py` (see `autopilot/memory/LESSONS.md`) — Blender is only used for the paused `blender/` pipeline and for one-off downloads; the active engine (three.js) needs no Blender at all.
 The 3D asset library (91 CC0 packs, 6,703 models) is not in git; rebuild it with `blender-kit/dl_library.py`, `dl_library_wave2.py` and `lib_catalog.py`.
